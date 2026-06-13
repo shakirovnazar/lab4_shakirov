@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мій Список Завдань</title>
+    <style>
+        /* Базові налаштування */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #374151;
+        }
+
+        /* Контейнер-картка */
+        .container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 450px;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin: 20px;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+
+        /* Форма додавання */
+        .add-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .add-form input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .add-form input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .add-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0 1.25rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .add-btn:hover {
+            background-color: #2563eb;
+        }
+
+        /* Список завдань */
+        ul { 
+            list-style: none; 
+        }
+
+        li { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+            padding: 1rem; 
+            margin-bottom: 0.5rem;
+            background-color: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            transition: transform 0.1s, box-shadow 0.1s;
+        }
+
+        li:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            background-color: #ffffff;
+        }
+
+        .task-text {
+            word-break: break-word;
+            padding-right: 15px;
+        }
+
+        /* Кнопка видалення */
+        .delete-btn {
+            background-color: #fee2e2;
+            color: #ef4444;
+            border: none;
+            border-radius: 6px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .delete-btn:hover {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        /* Повідомлення, якщо список порожній */
+        .empty-state {
+            text-align: center;
+            color: #9ca3af;
+            font-style: italic;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Список завдань</h1>
+
+        <form class="add-form" action="/add" method="POST">
+            <input type="text" name="task" placeholder="Що потрібно зробити?" required autocomplete="off">
+            <button class="add-btn" type="submit">Додати</button>
+        </form>
+
+        <ul>
+            <% if (tasks && tasks.length > 0) { %>
+                <% tasks.forEach(task => { %>
+                    <li>
+                        <span class="task-text"><%= task.text %></span>
+                        <form action="/delete" method="POST" style="margin: 0;">
+                            <input type="hidden" name="id" value="<%= task.id %>">
+                            <button class="delete-btn" type="submit" title="Видалити завдання">✖</button>
+                        </form>
+                    </li>
+                <% }); %>
+            <% } else { %>
+                <div class="empty-state">Ваш список завдань порожній.</div>
+            <% } %>
+        </ul>
+    </div>
+</body>
+</html>
